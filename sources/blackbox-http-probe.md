@@ -41,8 +41,8 @@ http_basic_auth_example:
       headers:
         Host: "login.example.com"
       basic_auth:
-        username: "username"
-        password: "mysecret"
+        username: "<USERNAME>"
+        password: "<PASSWORD>"
 ```
 
 对于使用了Bear Token的服务也可以通过bearer_token配置项直接指定令牌字符串，或者通过bearer_token_file指定令牌文件。

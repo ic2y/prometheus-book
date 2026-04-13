@@ -46,6 +46,8 @@ Get https://192.168.99.100:10250/metrics: x509: cannot validate certificate for 
 这是由于当前使用的ca证书中，并不包含192.168.99.100的地址信息。为了解决该问题，第一种方法是直接跳过ca证书校验过程，通过在tls_config中设置
 insecure_skip_verify为true即可。 这样Prometheus在采集样本数据时，将会自动跳过ca证书的校验过程，从而从kubelet采集到监控数据：
 
+> **安全警告：** `insecure_skip_verify: true` 会禁用TLS证书验证，可能遭受中间人攻击。此设置仅适用于开发/测试环境。在生产环境中，应配置正确的CA证书或使用API Server代理方式访问kubelet。
+
 ```
   - job_name: 'kubernetes-kubelet'
       scheme: https
@@ -110,6 +112,8 @@ kubelet_pod_start_latency_microseconds_sum / kubelet_pod_start_latency_microseco
 各节点的kubelet组件中除了包含自身的监控指标信息以外，kubelet组件还内置了对cAdvisor的支持。cAdvisor能够获取当前节点上运行的所有容器的资源使用情况，通过访问kubelet的/metrics/cadvisor地址可以获取到cadvisor的监控指标，因此和获取kubelet监控指标类似，这里同样通过node模式自动发现所有的kubelet信息，并通过适当的relabel过程，修改监控采集任务的配置。 与采集kubelet自身监控指标相似，这里也有两种方式采集cadvisor中的监控指标：
 
 方式一：直接访问kubelet的/metrics/cadvisor地址，需要跳过ca证书认证：
+
+> **安全警告：** `insecure_skip_verify: true` 会禁用TLS证书验证，仅适用于开发/测试环境。生产环境中请使用方式二（通过API Server代理）。
 
 ```
     - job_name: 'kubernetes-cadvisor'

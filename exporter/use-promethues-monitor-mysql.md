@@ -33,7 +33,7 @@ $ docker-compose up -d
 启动完成后，可以通过以下命令登录到MySQL容器当中，并执行MySQL相关的指令：
 
 ```
-$ docker exec -it <mysql_container_id> mysql -uroot -ppassword
+$ docker exec -it <mysql_container_id> mysql -uroot -p${MYSQL_ROOT_PASSWORD}
 mysql>
 ```
 

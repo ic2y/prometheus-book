@@ -31,14 +31,14 @@ Slack的强大之处在于在Channel中添加各种第三方服务的集成，�
 Incomming Webhook的工作方式很简单，Slack为当前Channel创建了一个用于接收消息的API地址：
 
 ```
-https://hooks.slack.com/services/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
+https://hooks.slack.com/services/<YOUR_TEAM_ID>/<YOUR_CHANNEL_ID>/<YOUR_WEBHOOK_TOKEN>
 ```
 
 用户只需要使用Post方式向Channel发送需要通知的消息即可，例如，我们可以在命令行中通过curl模拟一次消息通知：
 
 
 ```
-curl -d "payload={'text': 'This is a line of text in a channel.\nAnd this is another line of text.'}" https://hooks.slack.com/services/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
+curl -d "payload={'text': 'This is a line of text in a channel.\nAnd this is another line of text.'}" https://hooks.slack.com/services/<YOUR_TEAM_ID>/<YOUR_CHANNEL_ID>/<YOUR_WEBHOOK_TOKEN>
 ```
 
 在网络正常的情况下，在Channel中会显示新的通知信息，如下所示：
@@ -63,7 +63,7 @@ payload={"text": "A very important thing has occurred! <https://alert-system.com
 例如，使用以上参数发送一条更有趣的消息：
 
 ```
-curl -X POST --data-urlencode "payload={'channel': '#monitoring', 'username': 'webhookbot', 'text': 'This is posted to #monitoring and comes from a bot named webhookbot.', 'icon_emoji': ':ghost:'}" https://hooks.slack.com/services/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
+curl -X POST --data-urlencode "payload={'channel': '#monitoring', 'username': 'webhookbot', 'text': 'This is posted to #monitoring and comes from a bot named webhookbot.', 'icon_emoji': ':ghost:'}" https://hooks.slack.com/services/<YOUR_TEAM_ID>/<YOUR_CHANNEL_ID>/<YOUR_WEBHOOK_TOKEN>
 ```
 
 ![自定义消息](./static/custom-slack-message.png)
@@ -76,7 +76,7 @@ curl -X POST --data-urlencode "payload={'channel': '#monitoring', 'username': 'w
 
 ```
 global:
-  slack_api_url: https://hooks.slack.com/services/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
+  slack_api_url: https://hooks.slack.com/services/<YOUR_TEAM_ID>/<YOUR_CHANNEL_ID>/<YOUR_WEBHOOK_TOKEN>
 ```
 
 当然，也可以在每个receiver中单独定义自己的slack_configs即可：
