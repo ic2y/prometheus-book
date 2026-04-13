@@ -1,3 +1,7 @@
+# WARNING: --web.enable-lifecycle and --web.enable-admin-api expose sensitive endpoints
+# (/-/reload, /-/quit, /api/v1/admin/tsdb/delete_series, /api/v1/admin/tsdb/clean_tombstones)
+# without authentication. In production, use a reverse proxy with authentication or
+# Prometheus's built-in basic_auth/TLS (--web.config.file) to restrict access.
 prometheus: prometheus --config.file=./prometheus.yml --storage.tsdb.path=/data/prometheus/ --web.listen-address="0.0.0.0:9090" --web.enable-lifecycle --web.enable-admin-api
 alertmanager: alertmanager --config.file=./alertmanager.yml  --storage.path=/data/alertmanager/
 grafana: docker run -p 3000:3000 -e GF_USERS_DEFAULT_THEME=light -v grafana-storage:/var/lib/grafana grafana/grafana 
