@@ -8,7 +8,7 @@ Prometheus API使用了JSON格式的响应内容。 当API调用成功后将会�
 
 反之，当API调用失败时可能返回以下几种不同的HTTP状态码：
 
-* 404 Bad Request：当参数错误或者缺失时。
+* 400 Bad Request：当参数错误或者缺失时。
 * 422 Unprocessable Entity 当表达式无法执行时。
 * 503 Service Unavailiable 当请求超时或者被中断时。
 

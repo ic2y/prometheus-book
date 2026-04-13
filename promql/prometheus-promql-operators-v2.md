@@ -4,13 +4,13 @@
 
 ## 数学运算
 
-例如，我们可以通过指标node_memory_free_bytes_total获取当前主机可用的内存空间大小，其样本单位为Bytes。这时如果客户端要求使用MB作为单位响应数据，那只需要将查询到的时间序列的样本值进行单位换算即可：
+例如，我们可以通过指标node_memory_MemFree获取当前主机可用的内存空间大小，其样本单位为Bytes。这时如果客户端要求使用MB作为单位响应数据，那只需要将查询到的时间序列的样本值进行单位换算即可：
 
 ```
-node_memory_free_bytes_total / (1024 * 1024)
+node_memory_MemFree / (1024 * 1024)
 ```
 
-node_memory_free_bytes_total表达式会查询出所有满足表达式条件的时间序列，在上一小节中我们称该表达式为瞬时向量表达式，而返回的结果成为瞬时向量。
+node_memory_MemFree表达式会查询出所有满足表达式条件的时间序列，在上一小节中我们称该表达式为瞬时向量表达式，而返回的结果成为瞬时向量。
 
 当瞬时向量与标量之间进行数学运算时，数学运算符会依次作用于瞬时向量中的每一个样本值，从而得到一组新的时间序列。
 
@@ -43,13 +43,13 @@ PromQL支持的所有数学运算符如下所示：
 例如，通过数学运算符我们可以很方便的计算出，当前所有主机节点的内存使用率：
 
 ```
-(node_memory_bytes_total - node_memory_free_bytes_total) / node_memory_bytes_total
+(node_memory_MemTotal - node_memory_MemFree) / node_memory_MemTotal
 ```
 
 而系统管理员在排查问题的时候可能只想知道当前内存使用率超过95%的主机呢？通过使用布尔运算符可以方便的获取到该结果：
 
 ```
-(node_memory_bytes_total - node_memory_free_bytes_total) / node_memory_bytes_total > 0.95
+(node_memory_MemTotal - node_memory_MemFree) / node_memory_MemTotal > 0.95
 ```
 
 瞬时向量与标量进行布尔运算时，PromQL依次比较向量中的所有时间序列样本的值，如果比较结果为true则保留，反之丢弃。

@@ -59,7 +59,7 @@ node_load1 3.0703125
 * node_disk_*：磁盘IO
 * node_filesystem_*：文件系统用量
 * node_load1：系统负载
-* node_memeory_*：内存使用量
+* node_memory_*：内存使用量
 * node_network_*：网络带宽
 * node_time：当前系统时间
 * go_*：node exporter中go相关指标
