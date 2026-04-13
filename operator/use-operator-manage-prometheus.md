@@ -20,7 +20,7 @@ spec:
 
 ```
 $ kubectl create -f prometheus-inst.yaml
-prometheus.monitoring.coreos.com/inst-1 created
+prometheus.monitoring.coreos.com/inst created
 ```
 
 此时，查看monitoring命名空间下的statefulsets资源，可以看到Prometheus Operator自动通过Statefulset创建的Prometheus实例：
@@ -324,7 +324,7 @@ metadata:
   name: prometheus
   namespace: monitoring
 ---
-apiVersion: rbac.authorization.k8s.io/v1beta1
+apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: prometheus
@@ -343,7 +343,7 @@ rules:
 - nonResourceURLs: ["/metrics"]
   verbs: ["get"]
 ---
-apiVersion: rbac.authorization.k8s.io/v1beta1
+apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
   name: prometheus
