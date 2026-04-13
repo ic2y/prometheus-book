@@ -104,7 +104,7 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 
 	"github.com/gogo/protobuf/proto"
@@ -116,7 +116,7 @@ import (
 
 func main() {
 	http.HandleFunc("/receive", func(w http.ResponseWriter, r *http.Request) {
-		compressed, err := ioutil.ReadAll(r.Body)
+		compressed, err := io.ReadAll(r.Body)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
@@ -156,7 +156,7 @@ func main() {
 目前Prometheus社区也提供了部分对于第三方数据库的Remote Storage支持：
 
 | 存储服务                  | 支持模式 |
-|---------------- ---------|-------|
+|--------------------------|-------|
 | AppOptics                | write |
 | Chronix                  | write |
 | Cortex:                  | read/write |
