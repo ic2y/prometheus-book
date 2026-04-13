@@ -63,7 +63,7 @@ http_request_duration_seconds_sum 6
 http_request_duration_seconds_count 3
 ```
 
-当计算9分位数时，使用如下表达式：
+当计算中位数时，使用如下表达式：
 
 ```
 histogram_quantile(0.5, http_request_duration_seconds_bucket)
